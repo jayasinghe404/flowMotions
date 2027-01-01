@@ -2052,6 +2052,38 @@ img{
 
 
 
+@media (max-width:768px){
+  #gallery07-6 .grid-container{
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  #gallery07-6 .grid-container-3{
+    display:flex !important;
+    width:max-content !important;
+    gap:10px;
+    animation:none !important;
+    transform:none !important;
+  }
+  #gallery07-6 .grid-item{
+    flex:0 0 78vw;
+    scroll-snap-align:center;
+  }
+  #gallery07-6 .grid-item img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    transform:none !important;
+    filter:none !important;
+    transition:none !important;
+  }
+}
+
+
+
+
+
 
 </style></head>
 <body id="top">
