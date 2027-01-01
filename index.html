@@ -1990,7 +1990,47 @@ img{
 } 
 
 
+/* ===== FINAL MOBILE OPTIMIZATION ===== */
+@media (max-width:768px){
+  html,body{overflow-x:hidden;}
 
+  /* Spacing */
+  .glass-section{width:94% !important; padding:28px 14px !important; margin:28px auto !important;}
+  .glass-social{padding:32px 14px;}
+  #social06-4{padding:40px 0;}
+  .flight-section{padding:28px 14px !important;}
+
+  /* Hero */
+  #hero-15-vhtKfx51de{min-height:85svh;}
+  .glass-hero{padding:32px 18px;}
+
+  /* Gallery: 2 columns */
+  #gallery01-8 .row.mbr-gallery{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0;}
+  #gallery01-8 .gallery-image{width:auto; max-width:none; padding:0;}
+  #gallery01-8 .item-wrapper{margin:0 !important;}
+  #gallery01-8 .item-wrapper img{aspect-ratio:1; object-fit:cover;}
+  .icon-wrapper{display:none;}
+
+  /* Videos, about, contact */
+  .bts-grid{grid-template-columns:1fr;}
+  .bts-card video{height:200px;}
+  .article4 .image-wrapper{text-align:center;}
+  .article4 .image-wrapper img{width:75%; height:auto;}
+  .text{min-width:0;}
+  .social-grid{gap:14px;}
+  .social-grid > em{word-spacing:normal !important; overflow-wrap:anywhere;}
+
+  /* Easier tapping */
+  .navbar-nav .nav-link{padding:12px 0 !important;}
+  .btn{min-height:44px;}
+
+  /* Smoother scrolling */
+  .glass-hero,.glass-section,.glass-social,.flight-card,.golden-card,.bts-card{
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  #fm-goo{height:80px !important;}
+}
 
 </style></head>
 <body id="top">
