@@ -65,11 +65,17 @@ h1 em, h2 em, h3 em, h4 em, h5 em, h6 em,
 
 html,
 body{
-    background:#919191;
     margin:0;
     padding:0;
 }
 
+html{
+    background:rgba(100, 116, 121, 0.9);
+}
+
+body{
+    background:transparent;
+}
 /*=========================
 FLOWMOTIONS HERO GLASS
 =========================*/
@@ -118,7 +124,7 @@ height:2px;
 background:linear-gradient(
 90deg,
 transparent,
-rgba(255,255,255,.9),
+rgba(100, 116, 121, 0.9),
 transparent
 );
 
@@ -153,7 +159,7 @@ font-size:clamp(2rem,5vw,3rem);
 letter-spacing:-2px;
 
 text-shadow:
-0 0 35px rgba(255,255,255,.12);
+0 0 35px rgba(100, 116, 121, 0.9);
 
 }
 
@@ -225,7 +231,7 @@ overflow:hidden;
   background:linear-gradient(
     90deg,
     transparent,
-    white,
+    rgba(35, 38, 39, 0.9),
     transparent
   );
   transform:translateX(-75%);
@@ -295,7 +301,7 @@ height:2px;
 background:linear-gradient(
 90deg,
 transparent,
-white,
+rgb(31, 32, 33),
 transparent
 );
 
@@ -315,7 +321,7 @@ height:300px;
 
 border-radius:50%;
 
-background:white;
+background:rgb(255, 255, 255);
 
 opacity:.03;
 
@@ -337,7 +343,7 @@ margin-bottom:60px;
 
 .social-heading span{
 
-color:#9d9d9d;
+color:#455156;
 
 letter-spacing:8px;
 
@@ -420,7 +426,7 @@ height:100%;
 background:linear-gradient(
 90deg,
 transparent,
-rgba(255,255,255,.15),
+rgba(100, 116, 121, 0.9),
 transparent
 );
 
@@ -706,7 +712,7 @@ position:fixed;
 
 inset:0;
 
-background:#050505;
+background:#1f1f1f;
 
 display:flex;
 
@@ -1971,7 +1977,17 @@ img{
     }
 }
 
-
+/* Let the site background show through the gallery sections */
+#gallery01-8,
+#gallery07-6{
+    background:transparent !important;
+    background-image:none !important;
+}
+/* About Me section */
+#about-us-4-vhtKfx5i6N{
+    background:transparent !important;
+    background-image:none !important;
+} 
 
 
 
@@ -3174,6 +3190,75 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+
+<svg id="fm-goo" aria-hidden="true"><path></path></svg>
+
+<style>
+#fm-goo{
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:140px;
+    pointer-events:none;
+    z-index:9990;
+    fill:#647479;
+}
+</style>
+
+<script>
+(function(){
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const path = document.querySelector("#fm-goo path");
+    const N = 64, H = 140, BASE = H - 12;
+    const y = new Array(N).fill(0), v = new Array(N).fill(0);
+
+    /* Sticky spots: how strongly each part clings to the page */
+    const grip = y.map((_, i) =>
+        Math.pow(Math.max(0, Math.sin(i * 0.45) * Math.sin(i * 0.17 + 1)), 2));
+
+    let last = scrollY, pull = 0, running = false;
+
+    function draw(){
+        const step = innerWidth / (N - 1);
+        let d = `M0 ${H} L0 ${BASE - y[0]}`;
+        for (let i = 1; i < N; i++){
+            const mx = (i - .5) * step;
+            d += ` Q${(i-1)*step} ${BASE - y[i-1]} ${mx} ${BASE - (y[i-1] + y[i]) / 2}`;
+        }
+        path.setAttribute("d", d + ` L${innerWidth} ${BASE - y[N-1]} L${innerWidth} ${H} Z`);
+    }
+
+    function tick(){
+        let energy = 0;
+        for (let i = 0; i < N; i++){
+            const left = y[i-1] ?? y[i], right = y[i+1] ?? y[i];
+            const spring = -0.025 * y[i];                   /* falls back */
+            const tension = 0.18 * (left + right - 2*y[i]); /* holds together */
+            v[i] += spring + tension + pull * grip[i] * 0.12;
+            v[i] *= 0.9;                                    /* thickness */
+        }
+        for (let i = 0; i < N; i++){
+            y[i] = Math.max(-10, Math.min(115, y[i] + v[i]));
+            energy += Math.abs(v[i]) + Math.abs(y[i]);
+        }
+        pull = 0;
+        draw();
+        running = energy > 0.5;
+        if (running) requestAnimationFrame(tick);
+    }
+
+    addEventListener("scroll", () => {
+        pull += Math.max(-60, Math.min(60, scrollY - last));
+        last = scrollY;
+        if (!running){ running = true; requestAnimationFrame(tick); }
+    }, {passive:true});
+
+    addEventListener("resize", draw);
+    draw();
+})();
+</script>
 
 </body>
 </html>
