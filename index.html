@@ -2038,6 +2038,20 @@ img{
 
 
 
+@media (max-width:768px){
+  *{
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  .glass-section::before,.glass-social::before,.bts-card::before,
+  #menu-5-vhtKfx4bVu .container::before{display:none !important;}
+  .btn,.credit-text{animation:none !important;}
+  .glass-section,.glass-social{box-shadow:none !important;}
+  section{background-attachment:scroll !important;}
+}
+
+
+
 
 </style></head>
 <body id="top">
@@ -3255,6 +3269,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 (function(){
+  if (matchMedia("(max-width:768px)").matches) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const path = document.querySelector("#fm-goo path");
