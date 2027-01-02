@@ -2038,65 +2038,10 @@ img{
 
 
 
-@media (max-width:768px){
-  *{
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-  }
-  .glass-section::before,.glass-social::before,.bts-card::before,
-  #menu-5-vhtKfx4bVu .container::before{display:none !important;}
-  .btn,.credit-text{animation:none !important;}
-  .glass-section,.glass-social{box-shadow:none !important;}
-  section{background-attachment:scroll !important;}
-}
-
-
-
-@media (max-width:768px){
-  #gallery07-6 .grid-container{
-    overflow-x:auto !important;
-    overflow-y:hidden !important;
-    -webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity;
-  }
-  #gallery07-6 .grid-container-3{
-    display:flex !important;
-    width:max-content !important;
-    gap:10px;
-    animation:none !important;
-    transform:none !important;
-  }
-  #gallery07-6 .grid-item{
-    flex:0 0 78vw;
-    scroll-snap-align:center;
-  }
-  #gallery07-6 .grid-item img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
-    transform:none !important;
-    filter:none !important;
-    transition:none !important;
-  }
-}
-
-@media (max-width:768px){
-  *, *::before, *::after{
-    animation:none !important;
-    will-change:auto !important;
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-  }
-  body::before, .glass-social::after, #fm-goo{display:none !important;}
-  .glass-section, .glass-social, .glass-hero{box-shadow:none !important;}
-  .glass-hero .display-1{text-shadow:none !important;}
-  section{background-attachment:scroll !important;}
-}
-
-
 
 
 </style></head>
+
 <body id="top">
 <!-- Analytics -->
 <!-- Google tag (gtag.js) -->
@@ -3295,75 +3240,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-<svg id="fm-goo" aria-hidden="true"><path></path></svg>
-
-<style>
-#fm-goo{
-    position:fixed;
-    left:0;
-    bottom:0;
-    width:100%;
-    height:140px;
-    pointer-events:none;
-    z-index:9990;
-    fill:#647479;
-}
-</style>
-
-<script>
-(function(){
-  if (matchMedia("(max-width:768px)").matches) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const path = document.querySelector("#fm-goo path");
-    const N = 64, H = 140, BASE = H - 12;
-    const y = new Array(N).fill(0), v = new Array(N).fill(0);
-
-    /* Sticky spots: how strongly each part clings to the page */
-    const grip = y.map((_, i) =>
-        Math.pow(Math.max(0, Math.sin(i * 0.45) * Math.sin(i * 0.17 + 1)), 2));
-
-    let last = scrollY, pull = 0, running = false;
-
-    function draw(){
-        const step = innerWidth / (N - 1);
-        let d = `M0 ${H} L0 ${BASE - y[0]}`;
-        for (let i = 1; i < N; i++){
-            const mx = (i - .5) * step;
-            d += ` Q${(i-1)*step} ${BASE - y[i-1]} ${mx} ${BASE - (y[i-1] + y[i]) / 2}`;
-        }
-        path.setAttribute("d", d + ` L${innerWidth} ${BASE - y[N-1]} L${innerWidth} ${H} Z`);
-    }
-
-    function tick(){
-        let energy = 0;
-        for (let i = 0; i < N; i++){
-            const left = y[i-1] ?? y[i], right = y[i+1] ?? y[i];
-            const spring = -0.025 * y[i];                   /* falls back */
-            const tension = 0.18 * (left + right - 2*y[i]); /* holds together */
-            v[i] += spring + tension + pull * grip[i] * 0.12;
-            v[i] *= 0.9;                                    /* thickness */
-        }
-        for (let i = 0; i < N; i++){
-            y[i] = Math.max(-10, Math.min(115, y[i] + v[i]));
-            energy += Math.abs(v[i]) + Math.abs(y[i]);
-        }
-        pull = 0;
-        draw();
-        running = energy > 0.5;
-        if (running) requestAnimationFrame(tick);
-    }
-
-    addEventListener("scroll", () => {
-        pull += Math.max(-60, Math.min(60, scrollY - last));
-        last = scrollY;
-        if (!running){ running = true; requestAnimationFrame(tick); }
-    }, {passive:true});
-
-    addEventListener("resize", draw);
-    draw();
-})();
-</script>
 
 </body>
 </html>
